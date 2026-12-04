@@ -17,4 +17,8 @@
 	<PackageReference Include="Microsoft.Azure.AppConfiguration.AspNetCore" Version="8.6.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Dotnet.API.SDK.Interfaces\Dotnet.API.SDK.Interfaces.csproj" />
+  </ItemGroup>
+
 </Project>

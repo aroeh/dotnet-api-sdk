@@ -67,6 +67,74 @@ public class MyCustomHealthCheck : IHealthCheck
 ```
 
 
+## IApiHealthCheck Interface
+The supplied interface IApiHealthCheck is a convenience interface available for use in writing custom health check classes.  It offers structure in setting service data like name, tags, failure status, and timeout.  IApiHealthCheck also inherits from IHealthCheck to ensure all base health check structure is not lost.
+
+Custom Health Check with IApiHealthCheck
+```csharp
+using Microsoft.Extensions.Diagnostics.HealthChecks;
+using System.Diagnostics;
+
+namespace MyAppNamespace;
+
+public class MyCustomHealthCheck : IApiHealthCheck
+{
+    public string RegistrationName => "MyHealthCheckName";
+
+    public string[]? Tags => [ "mytag" ];
+
+    public HealthStatus? FailureStatus => HealthStatus.Unhealthy;
+
+    public TimeSpan? Timeout => TimeSpan.FromSeconds(15);
+
+    public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken token = new())
+    {
+        // TODO: Implement health check code
+    }
+}
+```
+
+
+## Health Check Registration
+Health checks must be registered before using.  There are multiple ways to register the services within your application.
+
+Default Registration
+```csharp
+using Dotnet.API.SDK.Extensions;
+
+builder.Services.AddHealthChecks()
+    .AddCheck<MyCustomHealthCheck>("MyRegistrationName", HealthStatus.Unhealthy, [ "myTag" ]);
+
+var app = builder.Build();
+
+// TODO: Map and use the health check endpoints
+```
+
+Registration using the SDK Extension for `IHealthCheck`
+```csharp
+using Dotnet.API.SDK.Extensions;
+
+// register health checks using a custom class for a service
+builder.Services.AddHealth<MyCustomHealthCheck>("MyRegistrationName", HealthStatus.Unhealthy, [ "myTag" ]);
+
+var app = builder.Build();
+
+// TODO: Map and use the health check endpoints
+```
+
+Registration using the SDK Extension for `IApiHealthCheck`
+```csharp
+using Dotnet.API.SDK.Extensions;
+
+// register health checks using a custom class for a service
+builder.Services.AddHealth<MyCustomHealthCheck>();
+
+var app = builder.Build();
+
+// TODO: Map and use the health check endpoints
+```
+
+
 ## Health Check Filters
 By default, a health check endpoint will return the results of all registered health checks.  For some platforms, there may be a need to filter the results of the health checks.  The SDK enables registering and mapping endpoints using tags to filter the results.  Note that specifying a filter limits the results to only those matching filter values.
 
@@ -74,7 +142,7 @@ By default, a health check endpoint will return the results of all registered he
 using Dotnet.API.SDK.Extensions;
 
 // register health checks using a custom class for a service
-builder.Services.AddHealth<MyCustomHealthCheck>("MyRegistrationName", HealthStatus.UnHealthy, [ "myTag" ]);
+builder.Services.AddHealth<MyCustomHealthCheck>("MyRegistrationName", HealthStatus.Unhealthy, [ "myTag" ]);
 
 var app = builder.Build();
 

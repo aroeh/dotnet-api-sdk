@@ -145,30 +145,6 @@ var app = builder.Build();
 ```
 
 
-## Azure App Configuration Extensions
-Azure App Configuration is a cloud service that can be used to securely store and retrieve application configuration settings.  It enables centralizing configuration settings for all applications and developers and if used properly can minimize the chances of secrets being exposed in code.  The SDK provides extensions for connecting to Azure App Configuration service and retrieving configuration values.
-
-1. Add the following to secrets:
-```json
-"AppConfiguration": {
-  "Endpoint": "my-azure-app-endpoint",
-  "ConnectionString": "my-azure-app-connection-string"
-}
-```
-
-> Only one of the Endpoint or ConnectionString properties needs to be set.  If both are set, the ConnectionString will be used.
-
-2. Add Azure App Config to the builder configuration:
-```csharp
-using Dotnet.API.SDK.Extensions;
-
-// get additional app settings from Azure App Configuration using the environment as a label filter
-builder.Configuration.AddAzureAppConfigSettings([builder.Environment.EnvironmentName]);
-
-var app = builder.Build();
-```
-
-
 ## API Versioning
 API Versioning is useful when adding features to APIs without impacting current users.  New features can be safely added on a new version of the API without impacting the previous version.  Versioning does require a more in-depth plan for handling versioned code in your solution and a maturity plan on deprecating and removing old versions.  The SDK provides the base functionality for adding API versioning to your endpoints.
 

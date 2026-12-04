@@ -1,9 +1,8 @@
-﻿using Dotnet.API.SDK.Options;
+﻿using Dotnet.Azure.SDK.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
-using Microsoft.Extensions.DependencyInjection;
 
-namespace Dotnet.API.SDK.Extensions;
+namespace Dotnet.Azure.SDK.Extensions;
 
 public static class AzureAppConfigExtensions
 {

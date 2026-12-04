@@ -1,9 +1,18 @@
-﻿using Microsoft.Extensions.Diagnostics.HealthChecks;
+﻿using Dotnet.API.SDK.Interfaces;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 
 namespace Dotnet.API.SDK.Health;
 
-public class StartupHealthCheck : IHealthCheck
+public class StartupHealthCheck : IApiHealthCheck
 {
+    public string RegistrationName => "Startup";
+
+    public string[]? Tags => [ "ready" ];
+
+    public HealthStatus? FailureStatus => HealthStatus.Unhealthy;
+
+    public TimeSpan? Timeout => TimeSpan.FromSeconds(15);
+
     private volatile bool _isReady;
     public bool StartupCompleted
     {

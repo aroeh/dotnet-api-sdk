@@ -1,4 +1,4 @@
-﻿namespace Dotnet.API.SDK.Exceptions;
+﻿namespace Dotnet.API.SDK.Interfaces;
 
 public interface ICustomException
 {

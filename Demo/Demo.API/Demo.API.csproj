@@ -18,6 +18,7 @@
     <ProjectReference Include="..\..\Dotnet.API.Redis.SDK\Dotnet.API.Redis.SDK.csproj" />
     <ProjectReference Include="..\..\Dotnet.API.SDK.Models\Dotnet.API.SDK.Models.csproj" />
     <ProjectReference Include="..\..\Dotnet.API.SDK\Dotnet.API.SDK.csproj" />
+    <ProjectReference Include="..\..\Dotnet.Azure.SDK\Dotnet.Azure.SDK.csproj" />
     <ProjectReference Include="..\Demo.API.Core\Demo.API.Core.csproj" />
     <ProjectReference Include="..\Demo.API.Infrastructure.MongoDb\Demo.API.Infrastructure.MongoDb.csproj" />
     <ProjectReference Include="..\Demo.API.Models\Demo.API.Models.csproj" />

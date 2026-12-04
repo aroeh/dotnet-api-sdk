@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using Dotnet.API.SDK.Interfaces;
+using System.Net;
 
 namespace Dotnet.API.SDK.Exceptions;
 

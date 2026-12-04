@@ -1,10 +1,10 @@
-﻿using Dotnet.API.SDK.Exceptions;
+﻿using Dotnet.API.SDK.Interfaces;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using System.Net;
 using System.Text.Json;
 
-namespace Dotnet.API.Example.Middleware;
+namespace Demo.API.Middleware;
 
 public class CustomExceptionHandler : IExceptionHandler
 {

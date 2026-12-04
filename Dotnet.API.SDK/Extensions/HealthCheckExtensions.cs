@@ -1,4 +1,5 @@
-﻿using Dotnet.API.SDK.Middleware;
+﻿using Dotnet.API.SDK.Interfaces;
+using Dotnet.API.SDK.Middleware;
 using Dotnet.API.SDK.Options;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -28,6 +29,23 @@ public static class HealthCheckExtensions
 
         services.AddHealthChecks()
             .AddCheck<T>(registrationName, failureStatus, tags, timeout);
+
+        Console.WriteLine("Complete");
+    }
+
+    /// <summary>
+    /// Add health check registrations to the application service instance.
+    /// </summary>
+    /// <typeparam name="T">Health Check class instance that implements <see cref="IApiHealthCheck"/></typeparam>
+    /// <param name="services">Application services collection</param>
+    public static void AddHealth<T>(this IServiceCollection services) where T : class, IApiHealthCheck
+    {
+        var healthCheckInstance = Activator.CreateInstance<T>();
+        
+        Console.Write($"Adding application health check for {healthCheckInstance.RegistrationName}...");
+
+        services.AddHealthChecks()
+            .AddCheck<T>(healthCheckInstance.RegistrationName, healthCheckInstance.FailureStatus, healthCheckInstance.Tags, healthCheckInstance.Timeout);
 
         Console.WriteLine("Complete");
     }
