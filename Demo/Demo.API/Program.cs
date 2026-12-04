@@ -22,13 +22,13 @@ public class Program
 
         Console.WriteLine($"Environment: {builder.Environment.EnvironmentName}");
 
-        /*
-         * Reading configuration can be done 3 ways through the api sdk
-         * 1. Read app settings and environment variables - builder.Configuration.AddConfigSettings<Program>()
-         * 2. Read settings including user secrets with an assembly class - builder.Configuration.AddConfigSettings<Program>()
-         * 3. read settings including user secrets with an assembly - builder.Configuration.AddConfigSettings(Assembly.GetExecutingAssembly())
-         */
+        // Setup a startup background service and register the health check to help demo the ready and live health check endpoints.
+        builder.Services.AddHostedService<StartupBackgroundService>();
+        builder.Services.AddSingleton<StartupHealthCheck>();
+
         var assembly = Assembly.GetExecutingAssembly();
+
+        // Read app settings, env variables, and user secrets
         builder.Configuration.AddConfigSettings(assembly);
 
         // get additional app settings from Azure App Configuration

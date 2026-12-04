@@ -13,12 +13,6 @@ COPY ["Demo/Demo.API.Infrastructure.MongoDb/Demo.API.Infrastructure.MongoDb.cspr
 COPY ["Demo/Demo.API.Shared/Demo.API.Shared.csproj", "Demo/Demo.API.Shared/"]
 COPY ["Demo/Demo.API.Models/Demo.API.Models.csproj", "Demo/Demo.API.Models/"]
 
-# Copy the SDK project files
-COPY ["Dotnet.API.MongoDb.SDK/Dotnet.API.MongoDb.SDK.csproj", "Dotnet.API.MongoDb.SDK/"]
-COPY ["Dotnet.API.Redis.SDK/Dotnet.API.Redis.SDK.csproj", "Dotnet.API.Redis.SDK/"]
-COPY ["Dotnet.API.SDK/Dotnet.API.SDK.csproj", "Dotnet.API.SDK/"]
-COPY ["Dotnet.API.SDK.Models/Dotnet.API.SDK.Models.csproj", "Dotnet.API.SDK.Models/"]
-COPY ["Dotnet.Azure.SDK/Dotnet.Azure.SDK.csproj", "Dotnet.Azure.SDK/"]
 
 RUN dotnet restore "Demo/Demo.API/Demo.API.csproj"
 
