@@ -1,6 +1,7 @@
 # Overview
 This SDK offers services commonly used in APIs.  Services are all provided from a common project and can be added flexibly.  The goal of this API is reduce the need to write common middleware and code connecting and injecting common services.
 
+TODO: Break each feature into its own readme.  Then add links to each doc here
 
 # Features
 1. Base API controller to provide a common logging property and common API service tags
@@ -37,81 +38,6 @@ public class MyApiController
 ```
 
 
-## Global Exception Handling
-Usage:
-On application startup, typically in Program.cs call the method with the builder Services.
-```csharp
-using Dotnet.API.SDK.Extensions;
-
-// register the global exception handler middleware
-builder.Services.AddExceptionHandlerAndProblemDetails();
-
-var app = builder.Build();
-
-// instruct the application to use the exception handling middleware
-app.UseExceptionHandler();
-```
-
-
-## Not Found Exception
-The `NotFoundException` is useful when you need to validate that data exists before processing further.  For example, when updating an entity you it is beneficial to check if the entity can be found before attempting an update operation.
-
-Usage:
-```csharp
-using Dotnet.API.SDK.Exceptions;
-
-public async Task<bool> UpdateMyDataAsync(string id, object request, CancellationToken cancellationToken)
-{
-    _ = await GetMyDataAsync(id, cancellationToken) ?? throw new NotFoundException("Data does not exist.  Unable to update.", id);
-
-    // ... update data logic
-}
-```
-
-
-## ICustomException
-The `ICustomException` is provided to simplify setup of extending the application to add more custom exceptions.  By adding the interface implementation to a new exception class, it will automatically be available for use by the API SDKs provided global exception middleware
-
-Usage:
-```csharp
-using Dotnet.API.SDK.Exceptions;
-
-namespace MyAppNamespace;
-
-public class MyCustomException : Exception, ICustomException
-{
-    public int StatusCode => (int)HttpStatusCode.NotFound;
-    public string Title => "My Exception Title";
-    public string DataKey => "MyExceptionDataKey";
-
-    // TODO: Add Custom Exception Properties
-    public string? MyCustomExceptionProperty { get; }
-
-
-    public MyCustomException(string msg)
-        : base(msg) { }
-
-    public MyCustomException(string msg, Exception innerException)
-        : base(msg, innerException) { }
-
-    // TODO: Use the custom properties within constructors to allow callers to pass in additional data for problem details
-    public MyCustomException(string msg, string customProperty)
-        : this(msg)
-    {
-        MyCustomExceptionProperty = customProperty;
-        Data.Add(DataKey, MyCustomExceptionProperty);
-    }
-
-    public MyCustomException(string msg, Exception innerException, string customProperty)
-        : this(msg, innerException)
-    {
-        MyCustomExceptionProperty = customProperty;
-        Data.Add(DataKey, MyCustomExceptionProperty);
-    }
-}
-```
-
-
 ## Configuration Extensions
 Dotnet APIs will read configuration values from several locations: appsettings.json, environment variables, and user secrets.  The code for reading configuration from each of these locations is common.  The SDK provides convenience methods for reading configuration values.
 
@@ -142,59 +68,6 @@ using Dotnet.API.SDK.Extensions;
 builder.Configuration.AddConfigSettings(Assembly.GetExecutingAssembly());
 
 var app = builder.Build();
-```
-
-
-## API Versioning
-API Versioning is useful when adding features to APIs without impacting current users.  New features can be safely added on a new version of the API without impacting the previous version.  Versioning does require a more in-depth plan for handling versioned code in your solution and a maturity plan on deprecating and removing old versions.  The SDK provides the base functionality for adding API versioning to your endpoints.
-
-1. Add versioning to the builder services collection.
-```csharp
-using Dotnet.API.SDK.Extensions;
-
-// Add API versioning to the controllers.  By default it is configured for query string versioning
-// and requires the query string param api-version on calls to the API.
-builder.Services.AddVersioning();
-
-var app = builder.Build();
-```
-
-2. Optional: Add a version class to help manage versions
-```csharp
-namespace MyAppNamespace;
-
-public static class ApiVersions
-{
-    public const string Latest = V1;
-    public const string QueryParamVersion = $"?api-version={Latest}";
-
-    public const string V1 = "1.0";
-
-    public static string[] AllVersions => [
-        V1
-    ];
-}
-```
-
-3. Add the ApiVersion attribute to your controllers
-```csharp
-using Asp.Versioning;
-
-namespace MyAppNamespace;
-
-// Optionally you can use the ApiVersions class instead of hard-coding the version
-// [ApiVersion(ApiVersions.Latest)]
-[ApiVersion("1.0")]
-[Route("api/[controller]")]
-public class MyApiControllerController()
-{
-}
-```
-
-4. Include `api-version` query parameter on http requests
-```http
-GET /api/myController?api-version=1.0&page=1&pageSize=25 HTTP/1.1
-Host: localhost:5017
 ```
 
 

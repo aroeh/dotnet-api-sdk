@@ -1,4 +1,4 @@
-# Overview
+# Health Checks
 Health Checks are useful for determining the health of your API and any services that it depends on.  For observability it is common for APIs to provide a health check endpoint to provide health information for monitoring.
 
 
