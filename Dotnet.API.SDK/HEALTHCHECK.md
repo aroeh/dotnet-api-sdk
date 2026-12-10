@@ -68,9 +68,9 @@ public class MyCustomHealthCheck : IHealthCheck
 
 
 ## IApiHealthCheck Interface
-The supplied interface IApiHealthCheck is a convenience interface available for use in writing custom health check classes.  It offers structure in setting service data like name, tags, failure status, and timeout.  IApiHealthCheck also inherits from IHealthCheck to ensure all base health check structure is not lost.
+The supplied interface `IApiHealthCheck` is a convenience interface available for use in writing custom health check classes.  It offers structure in setting service data like name, tags, failure status, and timeout.  `IApiHealthCheck` also inherits from IHealthCheck to ensure all base health check structure is not lost.
 
-Custom Health Check with IApiHealthCheck
+Custom Health Check with `IApiHealthCheck`
 ```csharp
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using System.Diagnostics;

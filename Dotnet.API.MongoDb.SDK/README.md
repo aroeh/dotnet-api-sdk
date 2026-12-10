@@ -1,8 +1,6 @@
-# Overview
+# .NET MongoDb SDK
 This SDK offers basic tools for registering a generic repository for MongoDb operations.  It enables querying, creating, updating, and deleting data in MongoDb database collections.
 
-
-# Extensions
 
 ## MongoDb Options
 There are 2 required properties the SDK uses for MongoDb:
@@ -12,6 +10,18 @@ There are 2 required properties the SDK uses for MongoDb:
 The connection string indicates which MongoDb cluster to connect to.  The DatabaseName specifies which database in the cluster will be targeted for CRUD operations.
 
 If either property is missing, an exception will be thrown on application startup.
+
+```json
+"Api": {
+  "Settings": {
+    "MongoDb": {
+        "ConnectionString": "Your-connection-string",
+        "DatabaseName": "YourDatabaseName"
+    }
+  }
+  
+}
+```
 
 
 ## ConfigureMongoDbOptions
@@ -47,6 +57,7 @@ The MongoDbRepo provides a generic interface for handling basic CRUD operations 
 
 The class is registered for dependency injection with an entity.  The MongoDb repo will handle serialization for the assigned class automatically.
 
+
 ## AddScopedMongoDbRepo or AddTransientMongoDbRepo
 The MongoDbRepo must be registered for use in the application service collection.  There are extension methods that assist with registering the class for Scoped or Transient scopes.  Select the one that fits your application pipeline and scope of work.
 
@@ -59,7 +70,8 @@ using Dotnet.API.MongoDb.SDK.Extensions;
 builder.Services.AddScopedMongoDbRepo("myCollectionName");
 ```
 
-# Setup
+
+## Setup
 1. Add the following configuration settings to your application.  Use a secure vault or secrets.
 ```json
 "Api": {
@@ -110,5 +122,28 @@ public class MyRepo
     private readonly IMongoDbRepo<MyDocument> _mongoDbRepo = mongoDbRepo;
 
     // TODO: Repo methods go here...
+}
+```
+
+
+## Utilities
+
+### IdGenerator
+Depending on the configuration of your application there may be instances where you need to generate a unique identifier when saving entity data.  One such example, may be if your application is writing data to multiple collections and requires the same Id for entity data.
+
+The `IdGenerator` is a convenience class provided to generate entity ids.  This class provides methods for generating unique ids using the MongoDb ObjectId object type.  The class is static and can be used directly within your application.
+
+Usage:
+```csharp
+using Dotnet.API.MongoDb.SDK.Utils;
+
+public async Task<object> CreateMyDataAsync(object request, CancellationToken cancellationToken)
+{
+    _logger.LogInformation("Adding new data");
+    string newId = IdGenerator.GenerateId();
+    
+    // ... handle writing data
+
+    return newData;
 }
 ```
