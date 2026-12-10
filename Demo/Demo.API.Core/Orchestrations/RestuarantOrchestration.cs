@@ -10,7 +10,12 @@ using Microsoft.Extensions.Logging;
 
 namespace Demo.API.Core.Orchestrations;
 
-public class RestuarantOrchestration(ILogger<RestuarantOrchestration> logger, IRestuarantRepo repo, IRedisRepo redis) : IRestuarantOrchestration
+public class RestuarantOrchestration
+(
+    ILogger<RestuarantOrchestration> logger,
+    IRestuarantRepo repo,
+    IRedisRepo redis
+) : IRestuarantOrchestration
 {
     private readonly ILogger<RestuarantOrchestration> _logger = logger;
     private readonly IRestuarantRepo _repo = repo;

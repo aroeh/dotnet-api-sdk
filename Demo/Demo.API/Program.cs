@@ -33,6 +33,7 @@ public class Program
 
         // get additional app settings from Azure App Configuration
         builder.Configuration.AddAzureAppConfigSettings([builder.Environment.EnvironmentName]);
+        builder.Configuration.AddAzureAppConfigFeatureFlags(builder.Services, [builder.Environment.EnvironmentName]);
 
         // Add services to the container.
         builder.AddAppOpenTelemetry(assembly);
@@ -59,9 +60,6 @@ public class Program
         // register default exception handler from the SDK
         builder.Services.AddExceptionHandlerAndProblemDetails();
 
-        // register a custom exception handler from the API
-        //builder.Services.AddExceptionHandlerAndProblemDetails<CustomExceptionHandler>();
-
         // use the sdk to register all specified types of health checks
         builder.Services.AddHealth<StartupHealthCheck>();
         builder.Services.AddHealth<MongoDbHealthCheck>("MongoDb", null, ["db"]);
@@ -83,6 +81,9 @@ public class Program
         {
             app.MapOpenApi();
         }
+
+        // add this register the app to dynamically refresh configuration values
+        app.UseAzureAppConfiguration();
 
         // use the exception handler
         app.UseExceptionHandler();

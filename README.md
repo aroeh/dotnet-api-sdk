@@ -13,3 +13,9 @@ Things to add to the SDK
 - OpenAPI Documentation
 - Security
 - Logging
+
+
+## References
+- [Azure App Configuration Documentation](https://learn.microsoft.com/en-us/azure/azure-app-configuration/)
+- [Authentication With Token Credentials](https://learn.microsoft.com/en-us/azure/azure-app-configuration/concept-enable-rbac?tabs=dotnet#authentication-with-token-credentials)
+- [ASP.NET Core Health Checks](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/health-checks)

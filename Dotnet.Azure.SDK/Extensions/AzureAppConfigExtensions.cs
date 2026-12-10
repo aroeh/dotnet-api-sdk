@@ -1,6 +1,11 @@
-﻿using Dotnet.Azure.SDK.Options;
+﻿using Azure.Identity;
+using Dotnet.Azure.SDK.Interfaces;
+using Dotnet.Azure.SDK.Options;
+using Dotnet.Azure.SDK.Repo;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Configuration.AzureAppConfiguration;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.FeatureManagement;
 
 namespace Dotnet.Azure.SDK.Extensions;
 
@@ -40,6 +45,59 @@ public static class AzureAppConfigExtensions
                 }
             }
         });
+
+        Console.WriteLine("Complete");
+    }
+
+    /// <summary>
+    /// Add Azure App Config Feature Flags and register dynamic configuration in the app service.
+    /// </summary>
+    /// <param name="configurationManager">Application configuration manager instance</param>
+    /// <param name="services">Application services collection</param>
+    /// <param name="labelFilters">Label filters for configuration settings.  At least one label is required.</param>
+    /// <param name="keyFilters">Key filters for configuration settings.  Optional, if <see langword="null"/> or empty, the filter defaults to Any key value.</param>
+    /// <param name="cacheExpirationInterval">Feature flag cache expiration interval.  Optional, if <see langword="null"/> the default interval of 30 seconds is used.</param>
+    /// <remarks>
+    /// Feature flag cache will only refresh when the application receives requests and only when the expiration interval has passed.
+    /// </remarks>
+    public static void AddAzureAppConfigFeatureFlags(this ConfigurationManager configurationManager, IServiceCollection services, HashSet<string> labelFilters, HashSet<string>? keyFilters = null, TimeSpan? cacheExpirationInterval = null)
+    {
+        Console.Write("Adding Azure app config feature flags...");
+
+        AppConfigOptions appConfigOptions = GetOptions(configurationManager);
+
+        Dictionary<string, HashSet<string>> filters = BuildFilters(labelFilters, keyFilters);
+
+        configurationManager.AddAzureAppConfiguration(options =>
+        {
+            ConnectToAzureAppConfig(options, appConfigOptions);
+
+            options.UseFeatureFlags(featureFlagOptions =>
+            {
+                // get feature flags for any key without labels
+                featureFlagOptions.Select(KeyFilter.Any, LabelFilter.Null);
+
+                // get feature flags using key and label filters
+                foreach (var filterKey in filters)
+                {
+                    foreach (var labelFilter in filterKey.Value)
+                    {
+                        options.Select(filterKey.Key, labelFilter);
+                    }
+                }
+
+                if (cacheExpirationInterval is not null)
+                {
+                    featureFlagOptions.SetRefreshInterval(cacheExpirationInterval.Value);
+                }
+            });
+        });
+
+        services.AddFeatureManagement();
+        services.AddScoped<IFeatureManagerRepo, FeatureManagerRepo>();
+
+        // register the app to dynamically refresh configuration values
+        services.AddAzureAppConfiguration();
 
         Console.WriteLine("Complete");
     }
@@ -102,7 +160,9 @@ public static class AzureAppConfigExtensions
 
         if (!string.IsNullOrWhiteSpace(appConfigOptions.Endpoint))
         {
-            options.Connect(appConfigOptions.Endpoint);
+            // DefaultAzureCredential will try several different authentication methods
+            // making it flexible and not requiring different code for different environments
+            options.Connect(new Uri(appConfigOptions.Endpoint), new DefaultAzureCredential());
         }
     }
 }
