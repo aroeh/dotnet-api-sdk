@@ -8,15 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DotnetApiSdk" Version="1.0.0" />
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+	<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.OpenApi" Version="2.13.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Dotnet.API.MongoDb.SDK\Dotnet.API.MongoDb.SDK.csproj" />
     <ProjectReference Include="..\..\Dotnet.API.OpenTelemetry.SDK\Dotnet.API.OpenTelemetry.SDK.csproj" />
-    <ProjectReference Include="..\..\Dotnet.API.Redis.SDK\Dotnet.API.Redis.SDK.csproj" />
     <ProjectReference Include="..\..\Dotnet.API.SDK.Models\Dotnet.API.SDK.Models.csproj" />
     <ProjectReference Include="..\..\Dotnet.Azure.SDK\Dotnet.Azure.SDK.csproj" />
     <ProjectReference Include="..\Demo.API.Core\Demo.API.Core.csproj" />

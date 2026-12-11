@@ -7,14 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
+	<PackageReference Include="Aroeh.Dotnet.Api.Sdk" Version="1.0.0" />
+	<PackageReference Include="Aroeh.Dotnet.Api.Redis.Sdk" Version="1.0.0" />
+	<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Dotnet.API.Redis.SDK\Dotnet.API.Redis.SDK.csproj" />
     <ProjectReference Include="..\..\Dotnet.API.SDK.Models\Dotnet.API.SDK.Models.csproj" />
-    <ProjectReference Include="..\..\Dotnet.API.SDK\Dotnet.API.SDK.csproj" />
     <ProjectReference Include="..\Demo.API.Infrastructure.MongoDb\Demo.API.Infrastructure.MongoDb.csproj" />
     <ProjectReference Include="..\Demo.API.Shared\Demo.API.Shared.csproj" />
   </ItemGroup>
