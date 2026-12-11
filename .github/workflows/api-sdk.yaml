@@ -54,4 +54,4 @@ jobs:
       - name: Publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: dotnet nuget push ./nupkg/$PACKAGENAME*.nupkg --source https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json -k ${GITHUB_TOKEN} --skip-duplicate
+        run: dotnet nuget push ./nupkg/*.nupkg --source https://nuget.pkg.github.com/${GITHUB_REPOSITORY_OWNER}/index.json -k ${GITHUB_TOKEN} --skip-duplicate
