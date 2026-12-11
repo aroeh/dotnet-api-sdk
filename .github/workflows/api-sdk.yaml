@@ -41,7 +41,7 @@ jobs:
       #   run: dotnet test $PROJECT --configuration $CONFIGURATION --no-build --verbosity normal
 
       - name: Pack
-        if: startsWith(github.ref, 'refs/tags/v')
+        # if: startsWith(github.ref, 'refs/tags/v')
         run: dotnet pack $PROJECT --configuration $CONFIGURATION --no-build --output ./nupkg /p:Version=${GITHUB_REF_NAME#v}
 
       # - name: NuGet login (Trusted Publishing)
