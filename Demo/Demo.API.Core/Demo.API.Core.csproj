@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageReference Include="Aroeh.Dotnet.Api.Sdk" Version="1.0.0" />
+	<PackageReference Include="Aroeh.Dotnet.Api.Sdk" Version="1.0.1" />
 	<PackageReference Include="Aroeh.Dotnet.Api.Redis.Sdk" Version="1.0.0" />
 	<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
