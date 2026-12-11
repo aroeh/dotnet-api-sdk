@@ -29,4 +29,8 @@
 	<PackageReference Include="MongoDB.Driver" Version="3.14.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Dotnet.API.SDK.Models\Dotnet.API.SDK.Models.csproj" />
+  </ItemGroup>
+
 </Project>
